@@ -1,0 +1,251 @@
+/* Variables y estilos base (no requieren Tailwind build) */
+:root {
+    --color-primary-dark: #5C4ADC; /* Morado Profundo */
+    --color-accent-magenta: #B545F9; /* Magenta Brillante */
+    --color-text-dark: #080446; /* Gris Oscuro/Azul muy oscuro */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: var(--color-text-dark);
+}
+
+/* Contenedores de gráficos */
+.chart-container {
+    position: relative;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.chart-container-bar {
+    max-width: 42rem; /* ~max-w-2xl */
+    height: 24rem; /* h-96 */
+    max-height: 450px;
+}
+.chart-container-donut {
+    max-width: 24rem; /* ~max-w-sm */
+    height: 20rem; /* h-80 */
+    max-height: 400px;
+}
+
+/* CTA principal */
+.hero-cta {
+    background: linear-gradient(90deg, var(--color-accent-magenta), var(--color-primary-dark));
+}
+
+/* Títulos */
+h1, h2 {
+    color: var(--color-primary-dark);
+}
+h3, h4 {
+    color: var(--color-text-dark);
+}
+
+/* Ajuste visual selección de carrera */
+.career-card.selected {
+    border-color: var(--color-primary-dark);
+}
+
+/* ==== Reemplazo de utilidades Tailwind (@apply) con CSS estándar ==== */
+/* Navegación */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+@media (max-width: 768px) {
+    .nav-links {
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0.25rem;
+        scrollbar-width: thin;
+    }
+    .nav-link { display: inline-flex; }
+}
+.nav-link {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151; /* text-gray-700 */
+    transition: color .2s ease, background-color .2s ease;
+}
+.nav-link:hover { background-color: #f3f4f6; color: #111827; }
+.nav-link.active {
+    background-color: var(--color-primary-dark);
+    color: #fff;
+}
+
+/* Botones de pestañas */
+.tab-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    transition: all .2s ease;
+}
+.tab-btn.active {
+    background-color: var(--color-primary-dark);
+    color: #fff;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+.tab-btn.inactive { background-color: #fff; color: #374151; }
+.tab-btn.inactive:hover { background-color: #f3f4f6; }
+
+/* Tarjetas de valores (acordeón/dropdown) */
+.value-card { 
+    background-color: #fff; 
+    padding: 1rem; 
+    border-radius: 0.5rem; 
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); 
+    cursor: pointer; 
+    transition: all .3s ease;
+    border: 2px solid transparent;
+}
+.value-card:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    transform: translateY(-2px);
+}
+.value-card.open {
+    border-color: var(--color-accent-magenta);
+    box-shadow: 0 10px 15px -3px rgb(181 69 249 / 0.2), 0 4px 6px -4px rgb(181 69 249 / 0.1);
+}
+.value-card .description { 
+    max-height: 0; 
+    overflow: hidden; 
+    transition: max-height .5s ease-in-out, margin-top .3s ease-in-out;
+    opacity: 0;
+}
+.value-card.open .description { 
+    max-height: 20rem; 
+    margin-top: 0.75rem;
+    opacity: 1;
+}
+.value-card h4 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.value-card h4::after {
+    content: '▼';
+    font-size: 0.75rem;
+    transition: transform .3s ease;
+    color: var(--color-accent-magenta);
+    margin-left: 0.5rem;
+}
+.value-card.open h4::after {
+    transform: rotate(180deg);
+}
+
+/* Tarjetas de productos */
+.product-card { background-color: #fff; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); overflow: hidden; transition: transform .3s ease; }
+.product-card:hover { transform: scale(1.02); }
+
+/* Tarjetas de carrera (dropdown) */
+.career-card { 
+    background-color: #fff; 
+    padding: 1.5rem; 
+    border-radius: 0.75rem; 
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); 
+    border: 2px solid transparent; 
+    cursor: pointer; 
+    transition: all .3s ease;
+}
+.career-card:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    transform: translateY(-2px);
+}
+.career-card.open {
+    border-color: var(--color-primary-dark);
+    box-shadow: 0 10px 15px -3px rgb(92 74 220 / 0.2), 0 4px 6px -4px rgb(92 74 220 / 0.1);
+}
+.career-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+.career-dropdown-icon {
+    font-size: 0.75rem;
+    color: var(--color-primary-dark);
+    transition: transform .3s ease;
+}
+.career-card.open .career-dropdown-icon {
+    transform: rotate(180deg);
+}
+.career-dropdown-list {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .5s ease-in-out, opacity .3s ease-in-out;
+    opacity: 0;
+    margin-top: 0;
+}
+.career-card.open .career-dropdown-list {
+    max-height: 30rem;
+    opacity: 1;
+    margin-top: 0.5rem;
+}
+.career-btn {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: all .2s ease;
+    text-decoration: none;
+    display: block;
+}
+.career-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2);
+    filter: brightness(1.1);
+}
+
+/* Botón Aplicar */
+.apply-btn {
+    margin-top: 2.5rem; /* mt-10 */
+    padding: 0.75rem 2rem; /* px-8 py-3 */
+    font-size: 1.125rem; /* text-lg */
+    font-weight: 700; /* font-bold */
+    border-radius: 9999px; /* rounded-full */
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    transition: all .3s ease;
+}
+.apply-btn:hover { filter: brightness(0.95); }
+
+/* Sub-listas de carrera (acordeón) */
+.career-sublist {
+    display: none;
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 1rem;
+}
+.career-sublist.open { display: grid; }
+
+.career-subbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.25rem;
+    border-radius: 9999px;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1rem;
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+.career-subbtn:hover { transform: translateY(-1px); }
+
+/* Paletas suaves por área */
+.pill-purple   { background-color: #F3E8FF; color: #5B21B6; }
+.pill-pink     { background-color: #FCE7F3; color: #BE185D; }
+.pill-green    { background-color: #DCFCE7; color: #065F46; }
+.pill-yellow   { background-color: #FEF9C3; color: #92400E; }
+
+

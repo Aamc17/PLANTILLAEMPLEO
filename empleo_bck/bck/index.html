@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluciones Sencillo Pago, C.A.</title>
+    <!-- Favicon / Logo de la pestaña -->
+    <link rel="icon" type="image/png" href="https://sencillo.com.ve/assets/public/android-chrome-512x512.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Chosen Palette: SENCILLO ID (Morado/Magenta) -->
+    <!-- Application Structure Plan: SPA temática con 5 secciones: 1. Inicio (Identidad/Misión/CTA), 2. Ecosistema de Soluciones (Productos), 3. ADN (Cultura y Tech Stack), 4. Alianzas, y 5. Aplica Aquí (Selector de Formularios). Se ha añadido un CTA prominente en la sección de Inicio para impulsar la acción de aplicar, mejorando el funnel de conversión de talento. -->
+    <!-- Visualization & Content Choices: 
+        - Ecosistema: Pestañas interactivas (HTML/JS) para filtrar tarjetas de productos (HTML). Meta: Organizar/Informar. Justificación: Desglosa la abrumadora lista de 10 productos en partes manejables.
+        - Valores (ADN): Cuadrícula interactiva (HTML/JS) donde al hacer clic se revela la descripción. Meta: Involucrar/Informar. Justificación: Evita un muro de texto, haciendo la cultura explorable.
+        - Tech Stack (ADN): Gráfico de Barras Horizontales (Chart.js) mostrando el *conteo* de tecnologías por categoría (Frontend, Backend, etc.). Meta: Comparar/Informar. Interacción: Clic en la barra revela lista. Justificación: Visualiza la amplitud del stack.
+        - Alianzas: Gráfico de Donut (Chart.js) mostrando el *conteo* de aliados por sector (Gobierno, Comercial, Tech). Meta: Comparar/Informar. Interacción: Clic en el segmento filtra la lista de nombres. Justificación: Muestra la concentración de alianzas.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- INSERT_YOUR_CODE -->
+    <!-- 
+        NOTA: Para organizar y limpiar este archivo HTML, los estilos dentro del bloque 
+        <style type="text/tailwindcss"> ... </style> deben mover a un archivo externo 
+        (por ejemplo, styles.css). Simplemente copia todo el contenido del bloque de 
+        Tailwind desde aquí y pégalo al final de tu styles.css. Si usas Tailwind "en 
+        modo CDN", puedes cambiar las clases en HTML y mantener los estilos dinámicos. 
+        Elimina el bloque de <style type="text/tailwindcss"> de aquí tras moverlo.
+    -->
+    <!-- Estilos Tailwind reemplazados por reglas equivalentes en styles.css para simplicidad -->
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <!-- Usando el color de texto oscuro para el logo -->
+                    <img src="https://sencillo.com.ve/assets/public/android-chrome-512x512.png" alt="Logo de Banking Technologies Consulting" class="h-16">
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a>
+                        <a href="#ecosistema" class="nav-link" data-section="ecosistema">Ecosistema</a>
+                        <a href="#adn" class="nav-link" data-section="adn">Nuestro ADN</a>
+                        <a href="#alianzas" class="nav-link" data-section="alianzas">Alianzas</a>
+                        <!-- Botón de aplicación en la navegación con color de acento -->
+                        <a href="#aplica" class="nav-link" style="background-color: var(--color-accent-magenta); color: white;" data-section="aplica">Aplica Aquí</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset" style="color: var(--color-text-dark);">
+                        <span class="sr-only">Abrir menú</span>
+                        <div class="block w-6 h-0.5 bg-gray-700 transition-all" style="background-color: var(--color-text-dark);"></div>
+                        <div class="block w-6 h-0.5 mt-1.5 transition-all" style="background-color: var(--color-text-dark);"></div>
+                        <div class="block w-6 h-0.5 mt-1.5 transition-all" style="background-color: var(--color-text-dark);"></div>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="nav-link block active" data-section="inicio">Inicio</a>
+                <a href="#ecosistema" class="nav-link block" data-section="ecosistema">Ecosistema</a>
+                <a href="#adn" class="nav-link block" data-section="adn">Nuestro ADN</a>
+                <a href="#alianzas" class="nav-link block" data-section="alianzas">Alianzas</a>
+                <a href="#aplica" class="nav-link block text-white" style="background-color: var(--color-accent-magenta);" data-section="aplica">Aplica Aquí</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Section 1: Inicio (Hero) -->
+        <section id="inicio" class="pt-24 pb-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold" style="color: var(--color-primary-dark);">
+                    Soluciones Sencillo Pago, C.A.
+                </h1>
+                <p class="mt-4 text-xl sm:text-2xl md:text-3xl font-extrabold" style="color: var(--color-text-dark);">
+                    ¡Conecta, Paga, Disfruta! La clave para simplificar el día a día.
+                </p>
+                <div class="flex justify-center">
+                    <!-- Botón TRABAJA CON NOSOTROS - Centrado y destacado en el Hero -->
+                    <a href="#aplica" class="nav-link text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg transition-all duration-300"
+                        style="background: linear-gradient(90deg, var(--color-accent-magenta), var(--color-primary-dark)); display: inline-block;">
+                        ¡TRABAJA CON NOSOTROS!
+                    </a>
+                </div>
+                
+                <!-- FIN Botón Destacado -->
+
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-3" style="color: var(--color-primary-dark);">Nuestra Misión</h3>
+                        <p class="text-base text-gray-700">
+                            “Somos un equipo apasionado, ágil, y altamente capacitado, creamos productos y servicios tecnológicos, para la evolución de la sociedad.”
+                        </p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-3" style="color: var(--color-primary-dark);">Nuestra Visión</h3>
+                        <p class="text-base text-gray-700">
+                            “Ser referente nacional e internacional, para la comunidad, clientes y empresas; de soluciones integrales y humanizadas, en un ambiente dinámico y flexible, haciéndolo más sencillo.”
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Ecosistema de Soluciones -->
+        <section id="ecosistema" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center">Nuestro Ecosistema de Soluciones</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-base text-gray-600">
+                    Hemos desarrollado un ecosistema robusto de plataformas para digitalizar pagos, finanzas, gestión y recaudación. Explore nuestras soluciones filtrando por categoría.
+                </p>
+
+                <!-- Filtros / Tabs -->
+                <div id="tabs-container" class="mt-10 flex flex-wrap justify-center gap-2 md:gap-4">
+                    <button class="tab-btn active" data-filter="todos">Todos</button>
+                    <button class="tab-btn inactive" data-filter="Pagos">Pagos (B2C/B2B)</button>
+                    <button class="tab-btn inactive" data-filter="Financiamiento">Financiamiento</button>
+                    <button class="tab-btn inactive" data-filter="Gestión">Gestión (B2B/ITSM)</button>
+                    <button class="tab-btn inactive" data-filter="Recaudación">Recaudación</button>
+                    <button class="tab-btn inactive" data-filter="Banca">Banca</button>
+                </div>
+
+                <!-- Product Grid -->
+                <div id="products-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Las tarjetas de productos se insertarán aquí dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Nuestro ADN (Cultura y Tech) -->
+        <section id="adn" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center">Nuestro ADN: Cultura y Tecnología</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-base text-gray-600">
+                    Nuestra forma de trabajar combina una cultura ágil basada en 7 valores fundamentales con un stack tecnológico moderno y escalable.
+                </p>
+
+                <!-- 7 Valores -->
+                <div class="mt-16">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-center" style="color: var(--color-text-dark);">Nuestros 7 Valores</h3>
+                    <div id="values-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Las tarjetas de valores se insertarán aquí -->
+                    </div>
+                </div>
+
+                <!-- Tech Stack -->
+                <div class="mt-20">
+                    <h3 class="text-xl sm:text-2xl font-semibold text-center" style="color: var(--color-text-dark);">Nuestro Stack Tecnológico</h3>
+                    <p class="mb-8 max-w-2xl mx-auto text-center text-base text-gray-600">
+                        Utilizamos tecnologías líderes para garantizar rendimiento y flexibilidad. Haga clic en una categoría para ver las tecnologías que usamos.
+                    </p>
+                    <div class="chart-container-bar">
+                        <canvas id="techStackChart"></canvas>
+                    </div>
+                    <div id="tech-details" class="mt-6 text-center">
+                        <!-- Detalles del Tech Stack aparecerán aquí -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Alianzas Estratégicas -->
+        <section id="alianzas" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center">Alianzas Estratégicas</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-base text-gray-600">
+                    Nuestra capacidad de integración se demuestra con alianzas significativas en los sectores público, comercial y tecnológico. Haga clic en un segmento para ver los aliados.
+                </p>
+
+                <div class="mt-12 flex flex-col lg:flex-row items-center justify-center gap-12">
+                    <div class="chart-container-donut">
+                        <canvas id="alliesChart"></canvas>
+                    </div>
+                    <div id="ally-details" class="lg:w-1/2">
+                        <h3 id="ally-title" class="text-xl font-semibold text-center lg:text-left" style="color: var(--color-text-dark);">Nuestros Aliados</h3>
+                        <ul id="ally-list" class="mt-4 space-y-2 list-disc list-inside text-gray-700 text-base">
+                           <li>Seleccione un sector del gráfico para ver la lista.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Aplica Aquí -->
+        <section id="aplica" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-2xl sm:text-3xl font-bold text-center">Aplica a Pasantías o Empleo</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-center text-base text-gray-600">
+                    Selecciona tu área de estudio para llenar el formulario de preselección específico de tu carrera. ¡Este es el primer paso para unirte a nuestro equipo!
+                </p>
+                <!-- INSERT_YOUR_CODE -->
+                <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    
+                    
+                    
+                    
+                    
+                </div>
+
+                <!-- Selector de Carreras y Enlaces de Aplicación -->
+
+                <div id="career-selector" class="mt-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+                    
+                    <!-- Informática -->
+                    <div class="career-card">
+                        <h4 class="text-lg font-bold" style="color: var(--color-text-dark);">Informática</h4>
+                        <p class="text-sm text-gray-500 mt-1 mb-2">Desarrollo Full-Stack, Infraestructura, Soporte</p>
+                        <ul class="mt-2 space-y-2">
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/tCyS9tyu38NUhXxY6" class="apply-btn block w-full text-center bg-purple-600 text-white hover:bg-purple-700">Desarrollo</a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/b6FqKFAfj5Pc49p68" class="apply-btn block w-full text-center bg-purple-600 text-white hover:bg-purple-700">Infraestructura</a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/isLAY2wD52noVcnq6" class="apply-btn block w-full text-center bg-purple-600 text-white hover:bg-purple-700">Soporte</a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/8VbsphLQWxQc4PAx7" class="apply-btn block w-full text-center bg-magenta-600 text-white hover:bg-magenta-700" style="background-color: var(--color-accent-magenta);">Pasantía</a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Mercadotecnia -->
+                    <div class="career-card">
+                        <h4 class="text-lg font-bold" style="color: var(--color-text-dark);">Mercadotecnia</h4>
+                        <p class="text-sm text-gray-500 mt-1 mb-2">Growth Marketing / Análisis Digital</p>
+                        <ul class="mt-2 space-y-2">
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/8S6Eh1u34uMoz75w8" class="apply-btn block w-full text-center bg-purple-600 text-white hover:bg-purple-700">Empleo</a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/5zwd7Z4StwJftabd7" class="apply-btn block w-full text-center bg-magenta-600 text-white hover:bg-magenta-700" style="background-color: var(--color-accent-magenta);">Pasantía</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Contaduría -->
+                    <div class="career-card">
+                        <h4 class="text-lg font-bold" style="color: var(--color-text-dark);">Contaduría</h4>
+                        <p class="text-sm text-gray-500 mt-1 mb-2">Conciliación / Gestión Financiera</p>
+                        <ul class="mt-2 space-y-2">
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/bgjw4vTzJn41JvSv8" class="apply-btn block w-full text-center bg-purple-600 text-white hover:bg-purple-700">Empleo</a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/xATewRnw9bmCj41DA" class="apply-btn block w-full text-center bg-magenta-600 text-white hover:bg-magenta-700" style="background-color: var(--color-accent-magenta);">Pasantía</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- RR.HH. -->
+                    <div class="career-card">
+                        <h4 class="text-lg font-bold" style="color: var(--color-text-dark);">Adm. RR.HH.</h4>
+                        <p class="text-sm text-gray-500 mt-1 mb-2">Cultura / Onboarding / Talento</p>
+                        <ul class="mt-2 space-y-2">
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/fMCtcBfAQmxiFHXp8" class="apply-btn block w-full text-center bg-purple-600 text-white hover:bg-purple-700">Empleo</a>
+                            </li>
+                            <li>
+                                <a target="_blank" rel="noopener" href="https://forms.gle/dfUjqPDcAkgPDm4RA" class="apply-btn block w-full text-center bg-magenta-600 text-white hover:bg-magenta-700" style="background-color: var(--color-accent-magenta);">Pasantía</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                
+                <p id="apply-message" class="mt-4 text-sm text-gray-600 max-w-sm mx-auto hidden"></p>
+
+                
+                
+                <!-- Fin Enlace al Formulario -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12" style="background-color: var(--color-text-dark);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-semibold">Soluciones Sencillo Pago, C.A.</p>
+            <p class="text-sm text-gray-400 mt-2">Edificio IUS, piso 5, Calle Londres, Las Mercedes, Baruta, Miranda, Venezuela.</p>
+            <p class="text-sm text-gray-400 mt-1">Contacto: +58 424-1919927 | rrubio@sencillo.com.ve</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Estilos con utilidades Tailwind usando @apply (procesados por el CDN) */
+.nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors;
+}
+.nav-link.active {
+    @apply text-white hover:bg-gray-700 hover:text-white;
+    background-color: var(--color-primary-dark);
+}
+
+.tab-btn {
+    @apply px-4 py-2 text-sm font-semibold rounded-lg shadow-sm transition-all duration-200;
+}
+.tab-btn.active {
+    @apply text-white shadow-lg;
+    background-color: var(--color-primary-dark);
+}
+.tab-btn.inactive {
+    @apply bg-white text-gray-700 hover:bg-gray-100;
+}
+
+.value-card {
+    @apply bg-white p-4 rounded-lg shadow-md cursor-pointer transition-all duration-300;
+}
+.value-card .description {
+    @apply max-h-0 overflow-hidden transition-all duration-500 ease-in-out;
+}
+.value-card.open .description {
+    @apply max-h-48 mt-2;
+}
+
+.product-card {
+    @apply bg-white rounded-lg shadow-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02];
+}
+
+.career-card {
+    @apply bg-white p-6 rounded-xl shadow-lg border-2 border-transparent cursor-pointer transition-all duration-200;
+}
+.career-card.selected {
+    @apply ring-4 ring-purple-200 shadow-2xl;
+}
+
+.apply-btn {
+     @apply mt-10 px-8 py-3 text-lg font-bold rounded-full shadow-lg transition-all duration-300;
+}
+
+
